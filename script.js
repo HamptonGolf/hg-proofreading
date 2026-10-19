@@ -298,6 +298,8 @@ IMPORTANT: When in doubt, flag spelling/grammar/punctuation issues. Exception: t
 FORMAT (REQUIRED):
 - [Specific location] > "[exact error]" should be "[exact correction]" | EXPLAIN: [Brief reason]
 
+Only list ACTUAL errors. Never list an item that is already correct, that you verified, or where the correction would be identical to the original. If you checked something and it is fine, do not mention it at all.
+
 Examples:
 - Page 2, Paragraph 3 > "recieve" should be "receive" | EXPLAIN: Correct spelling is "receive"
 - Menu, Entrees > "Remoulade" should be "Rémoulade" | EXPLAIN: French term requires accent
