@@ -1055,7 +1055,7 @@ async function processImageFile(file) {
             if (activeOption) activeOption.classList.remove('active');
         }
     }
-    if (yearInput) yearInput.value = '2026';
+    if (yearInput) yearInput.value = '2027';
     if (additionalContext) {
         additionalContext.value = '';
         additionalContext.removeAttribute('required');
@@ -1473,7 +1473,7 @@ function runRulesEngine(text) {
 // Enhanced date validation function with multiple format support
 function validateDates(text) {
     const errors = [];
-    const yearInput = document.getElementById('year-input')?.value?.trim() || '2026';
+    const yearInput = document.getElementById('year-input')?.value?.trim() || '2027';
     
     let startYear, endYear;
     if (yearInput.includes('-')) {
@@ -2884,7 +2884,7 @@ function clearResults() {
     }
 
     if (yearInput) {
-        yearInput.value = '2026'; // Keep default year instead of clearing
+        yearInput.value = '2027'; // Keep default year instead of clearing
     }
 
     if (additionalContext) {
