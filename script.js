@@ -938,7 +938,7 @@ async function processFile(file) {
     }
 
     if (yearInput) {
-        yearInput.value = '2026'; // Keep default year instead of clearing
+        yearInput.value = '2027'; // Keep default year instead of clearing
     }
 
     if (additionalContext) {
@@ -1170,7 +1170,7 @@ async function processEmailFile(file) {
             if (activeOption) activeOption.classList.remove('active');
         }
     }
-    if (yearInput) yearInput.value = '2026';
+    if (yearInput) yearInput.value = '2027';
     if (additionalContext) {
         additionalContext.value = '';
         additionalContext.removeAttribute('required');
@@ -1742,7 +1742,7 @@ async function startProofreading() {
     // Validate year format
     const yearPattern = /^\d{4}(-\d{4})?$/;
     if (!yearPattern.test(yearInput)) {
-        showNotification('Please enter a valid year (e.g., 2026) or year range (e.g., 2026-2027)', 'error');
+        showNotification('Please enter a valid year (e.g., 2027) or year range (e.g., 2027-2028)', 'error');
         shakeElement(document.getElementById('year-input'));
         document.getElementById('year-input').focus();
         return;
@@ -2866,7 +2866,7 @@ function clearResults() {
     const fileInput = document.getElementById('file-input');
     const fileInfo = document.getElementById('file-info');
     
-    // Reset context fields (but keep year as 2026)
+    // Reset context fields (but keep year as 2027)
     const projectTypeSelect = document.getElementById('project-type');
     const yearInput = document.getElementById('year-input');
     const additionalContext = document.getElementById('additional-context');
