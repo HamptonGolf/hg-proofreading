@@ -77,13 +77,16 @@ exports.handler = async (event, context) => {
     const decoder = new TextDecoder();
     let fullText = '';
     let streamError = null;
+    let buffer = ''; // holds a line that is split across two network chunks
 
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
 
-      const chunk = decoder.decode(value, { stream: true });
-      const lines = chunk.split('\n').filter(line => line.startsWith('data: '));
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split('\n');
+      buffer = parts.pop(); // the last piece may be incomplete, so keep it for next time
+      const lines = parts.filter(line => line.startsWith('data: '));
 
       for (const line of lines) {
         const data = line.slice(6);
