@@ -7,7 +7,7 @@ exports.handler = async (event, context) => {
 
   try {
     const { contextStr, prompt, text, pdfBase64, imageBase64, apiKey, model } = JSON.parse(event.body);
-    const modelToUse = model || 'claude-sonnet-5-5';
+    const modelToUse = model || 'claude-sonnet-5-6';
 
     let messageContent;
 
@@ -58,7 +58,7 @@ exports.handler = async (event, context) => {
         model: modelToUse,
         max_tokens: 25000,
         stream: true,
-        thinking: { type: 'between_tools' },
+        output_config: { effort: 'low' },
         system: "You are an experienced proofreader...",
         messages: [{ role: 'user', content: messageContent }]
       })
