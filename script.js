@@ -73,6 +73,7 @@ let lastAnalyzedText = null;
 let lastPdfBase64 = null;
 let pdfBase64 = null;
 let isReanalyzing = false;
+let aiCheckError = null; // set when the AI check fails
 let lastInputMode = 'text'; // 'text' | 'pdf' | 'image' | 'email'
 let selectedMsgFile = null;
 let lastMsgBase64 = null;
@@ -2075,11 +2076,19 @@ async function proofreadWithClaude(contextString, extractedText, pdfBase64 = nul
             return [];
         }
         
-        return parseClaudeErrors(resultText);
+        const errors = parseClaudeErrors(resultText);
+        
+        // An empty list without "No errors found" means the reply couldn't be read
+        if (errors.length === 0) {
+            console.error('Could not read AI reply:', resultText);
+            throw new Error('The AI reply could not be read');
+        }
+        
+        return errors;
         
     } catch (error) {
         console.error('API error:', error);
-        showNotification(`Error: ${error.message}`, 'error', 5000);
+        aiCheckError = error.message;
         return [];
     }
 }
@@ -2576,7 +2585,7 @@ function analyzeForOCRErrors(text) {
                 showNotification(`Analysis complete - ${validErrors.length} issue${validErrors.length === 1 ? '' : 's'} found`, 'info');
             }
         }
-        
+
         // Show results section with animation
         resultsSection.classList.add('show');
         resultsSection.setAttribute('aria-hidden', 'false');
@@ -2753,6 +2762,34 @@ function analyzeForOCRErrors(text) {
         showNotification(`Analysis complete - ${errors.length} issue${errors.length === 1 ? '' : 's'} found`, 'info');
     }
     
+    // Never show a score when the AI check didn't run
+    if (aiCheckError) {
+        const noOtherIssues = errors.length === 0;
+        const warning = document.createElement('li');
+        warning.className = 'error-item';
+        warning.innerHTML = `
+            <div class="error-number">!</div>
+            <div class="error-content">
+                <div class="error-location">AI check didn't run</div>
+                <div class="error-description">${noOtherIssues ? 'This has NOT been fully proofread.' : 'Only the automatic checks are listed below.'} Click Reanalyze to try again.</div>
+            </div>
+        `;
+
+        if (noOtherIssues) {
+            errorList.innerHTML = '';
+            errorCount.innerHTML = `
+                <span class="count-number">!</span>
+                <span class="count-label">check incomplete</span>
+            `;
+            errorCount.className = 'error-count has-errors';
+            updateTimeSaved(0);
+        }
+
+        errorList.prepend(warning);
+        showNotification(`AI check didn't run: ${aiCheckError}`, 'error', 8000);
+        aiCheckError = null;
+    }
+
     resultsSection.classList.add('show');
 resultsSection.setAttribute('aria-hidden', 'false');
 
